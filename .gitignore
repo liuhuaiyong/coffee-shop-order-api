@@ -1,0 +1,17 @@
+# Build output and local runtime data
+target/
+data/
+*.mv.db
+*.trace.db
+
+# Local tooling and secrets
+.env
+.idea/
+.vscode/
+*.iml
+.m2repo/
+.task_tmp/
+archive/
+backend/
+*.log
+

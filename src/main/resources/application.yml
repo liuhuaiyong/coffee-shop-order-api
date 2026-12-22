@@ -1,0 +1,49 @@
+server:
+  port: ${PORT:8080}
+  error:
+    include-stacktrace: never
+    include-message: never
+
+spring:
+  application:
+    name: coffee-shop-backend
+  main:
+    banner-mode: off
+  datasource:
+    # rwfile: is H2 file storage with a more reliable writability probe (see H2WritableFilePath).
+    url: "jdbc:h2:rwfile:./data/coffee;MODE=MySQL;DATABASE_TO_LOWER=TRUE;LOCK_TIMEOUT=15000;DB_CLOSE_ON_EXIT=FALSE"
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: ""
+    hikari:
+      maximum-pool-size: 16
+      minimum-idle: 2
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:db/schema.sql
+      encoding: UTF-8
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+    deserialization:
+      fail-on-unknown-properties: true
+    time-zone: UTC
+  web:
+    resources:
+      add-mappings: false
+  mvc:
+    throw-exception-if-no-handler-found: true
+
+coffee:
+  owner:
+    username: owner
+    # Local demo credential only (password: coffee-owner-demo-2026). Override this
+    # with COFFEE_OWNER_PASSWORD_HASH; plaintext passwords are never accepted here.
+    password-hash: 'pbkdf2-sha256$210000$mLWgln5DBKs786huCCYXsw==$D6W7Gq0TPGTN8p5rhhsV8M2/052jJE+NVQRw7VMrNLM='
+
+logging:
+  level:
+    root: INFO
+    org.springframework.jdbc.core: WARN
+    com.zaxxer.hikari: WARN

@@ -1,0 +1,17 @@
+.git
+.gitignore
+.idea
+.vscode
+.env
+.m2repo
+.task_tmp
+archive
+backend
+data
+dist
+docs
+scripts
+target
+*.log
+README.md
+
